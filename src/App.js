@@ -19,7 +19,6 @@ const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const PropertyDetails = lazy(() => import('./pages/Propertydetails'));
 const Compare = lazy(() => import('./pages/Compare'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
-const Home = lazy(() => import('./pages/Home'));
 const KalpavrukshaV2Page = lazy(() => import('./pages/KalpavrukshaV2'));
 const ThankYouPage = lazy(() => import('./pages/ThankYouPage'));
 const AdminPanel = lazy(() => import('./pages/AdminPanel'));
@@ -46,13 +45,26 @@ function KalpavrukshaTypoRedirect() {
   );
 }
 
+// Interim: the homepage opens the Kalpavruksha page, keeping ad/UTM parameters (gclid, utm_*) and any #section.
+function HomeToKalpavrukshaRedirect() {
+  const location = useLocation();
+
+  return (
+    <Navigate
+      to={`/kalpavruksha/${location.search || ''}${location.hash || ''}`}
+      replace
+    />
+  );
+}
+
 function App() {
   function ScrollToTop() {
     const { pathname, search } = useLocation();
 
     useEffect(() => {
       const normalizedPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-      if (normalizedPath === '/kalpavruksha' || normalizedPath === '/kalpavruksha2') {
+      // '/' only redirects to /kalpavruksha/, which records its own page view
+      if (normalizedPath === '/' || normalizedPath === '/kalpavruksha' || normalizedPath === '/kalpavruksha2') {
         return;
       }
 
@@ -83,7 +95,6 @@ function App() {
             {/* Search page: Buy a Plot */}
             <Route path="/searchProperties" element={withSuspense(<SearchResults />)} />
             {/* You can stub out the other pages for now */}
-            <Route path="/" element={withSuspense(<Home />)} />
             <Route path="/about" element={withSuspense(<About />)} />
             <Route path="/contact" element={withSuspense(<Contact />)} />
             <Route path="/enquire" element={<div>Enquire Page</div>} />
@@ -104,6 +115,8 @@ function App() {
           <Route path="/favourites" element={withSuspense(<Favourites />)} />
           <Route path="/compare" element={withSuspense(<Compare />)} />
           <Route path="/profile" element={withSuspense(<ProfilePage />)} />
+          {/* Homepage → Kalpavruksha (interim, until the new site launches) */}
+          <Route path="/" element={<HomeToKalpavrukshaRedirect />} />
           {/* Kalpavruksha page */}
           <Route path="/brochure" element={<KalpavrukshaDirectDownload assetKey="brochure" />} />
           <Route path="/masterplan" element={<KalpavrukshaDirectDownload assetKey="masterplan" />} />
