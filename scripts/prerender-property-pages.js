@@ -990,7 +990,7 @@ async function generatePropertyPages() {
     }
   }
 
-  await writeRoutePage('/', buildHomePrerenderedPage(templateHtml, properties));
+  await writeRoutePage('/', buildKalpavrukshaPrerenderedPage(templateHtml, assetManifest, { prerenderedRoute: 'home' })); // Interim: homepage serves Kalpavruksha until the new site launches
   writtenPages += 1;
   await writeRoutePage(ABOUT_PATH, buildAboutPrerenderedPage(templateHtml));
   writtenPages += 1;
