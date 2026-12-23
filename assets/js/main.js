@@ -345,6 +345,7 @@
       callNote.hidden = !kitLead.call;
       link.textContent = asset.open;
       link.href = asset.url || "#contact";
+      link.hidden = !asset.url;
       if (focus) form.querySelector(".kit-wa").focus();
     };
     kit.refresh = function () { if (kitLead && kitLead.phone) kit.showDone(false); else kit.showFields(false); };

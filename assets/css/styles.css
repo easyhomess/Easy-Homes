@@ -767,3 +767,5 @@ img.portrait { padding: 0; border: 3px solid #fff; object-fit: cover; background
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.kit-link[hidden] { display: none; }
