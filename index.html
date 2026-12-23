@@ -29,6 +29,8 @@
     zohoForm:       the "Kalpavruksha Website Enquiry" webform in Zoho CRM (Setup > Channels > Webforms). Every enquiry is sent there.
                     Zoho only accepts it from the addresses listed in that form (easyhomess.com), so add any new address there first.
     Neither Analytics nor Zoho runs on claude.ai or on the temporary onrender.com address; both start on the site's own address.
+    bookingsUrl:    the "Site Visit" page in Zoho Bookings, shown inside the site after the visitor gives a name and number.
+                    Days, hours and slot length are set in Zoho Bookings, not here.
     reviewsUrl:     link to the Google Maps listing; once set, the rating in the hero becomes a link with an arrow.
     placesApiKey / placeId: live Google rating and review count for the hero and the site-visit form.
                     Key: Google Cloud, Places API (New) enabled, restricted to this site's address and to Places API (New).
@@ -49,6 +51,7 @@
         actionType: "TGVhZHM=",
         returnURL: "https://easyhomess.com/"
       },
+      bookingsUrl: "https://easyhomes.zohobookings.in/portal-embed#/407695000000046024",
       reviewsUrl: "https://share.google/naxfGAc0OSJ9KcSzB",
       placesApiKey: "",
       placeId: "",
@@ -396,14 +399,16 @@
                 <input id="v-phone" name="phone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" inputmode="tel" required>
               </div>
               <p class="field-error" id="v-error" role="alert" hidden></p>
-              <button class="button" type="submit">Book my site visit</button>
+              <button class="button" type="submit">Choose date and time</button>
               <p class="form-legal">By booking, you agree to our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
               <p class="visit-proof"><span class="stars" aria-hidden="true" data-live-stars>★★★★★</span> <span data-live-rating>4.9</span> <span data-live-count data-prefix="from" data-suffix="reviews on Google Maps">from 29 Google reviews</span></p>
             </form>
 
             <div class="visit-done" id="visit-done" hidden tabindex="-1">
               <p class="done-title">Thank you, <span id="v-done-name"></span>.</p>
-              <p>Our team will call you to confirm the time of your visit.</p>
+              <p>Pick a date and time, then tap <strong>Book Appointment</strong>.</p>
+              <iframe class="booking-frame" id="booking-frame" title="Choose a date and time for your site visit"></iframe>
+              <p class="booking-alt"><a class="text-link" id="booking-link" href="#visit" target="_blank" rel="noopener">Calendar not loading? Open it here</a></p>
             </div>
 
             <p class="visit-alt">Prefer to chat? <a class="text-link" href="#contact" data-wa="Hi Easy Homes, I'd like to book a site visit to Kalpavruksha.">Message us on WhatsApp</a></p>
@@ -465,7 +470,7 @@
             <details><summary>What approvals does the project have?</summary><p>The layout is approved by CRDA (LP No. 42/2025/1168/VJA/DPMS) and the project is registered with AP RERA (Registration No. P06160035909). You can verify the registration on the <a class="text-link" href="https://rera.ap.gov.in/RERA/Views/Home.aspx" target="_blank" rel="noopener">AP RERA website</a>, under Registered → Projects.</p></details>
             <details><summary>Who maintains the layout after I buy?</summary><p>Easy Homes does. We maintain the layout’s roads and blocks, and back the project with a warranty, until January 2031. This commitment is written into your sale deed.</p></details>
             <details><summary>What plot sizes are available?</summary><p>Plots range from 174 to 250 sq. yd. Message us on WhatsApp for the plots available today.</p></details>
-            <details><summary>How can I plan a site visit?</summary><p>Fill in the site visit form on this page with your name and mobile number. Our team will call you to confirm the time.</p></details>
+            <details><summary>How can I plan a site visit?</summary><p>Enter your name and mobile number in the site visit form on this page, then choose the date and time that suit you.</p></details>
             <details class="more"><summary>How do I get the project brochure?</summary><p>Use any Download brochure button on this page. Share your WhatsApp number, then open the brochure straight away.</p></details>
             <details class="more"><summary>Who is developing the project?</summary><p>Kalpavruksha is developed by Easy Homes, founded by Santhi Bushan Polavarapu.</p></details>
           </div>

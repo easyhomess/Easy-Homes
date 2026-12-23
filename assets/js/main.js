@@ -7,7 +7,8 @@
   var PREVIEW_MSG = "Preview only — contact details are not connected yet.";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // The design preview on claude.ai cannot embed other sites; there the video opens on YouTube instead.
-  var isPreview = cfg.isPreview || /claude|anthropic|usercontent/i.test(location.hostname);
+  var noEmbeds = /claude|anthropic|usercontent/i.test(location.hostname);
+  var isPreview = cfg.isPreview || noEmbeds; // no Zoho leads or Analytics; videos and booking still work on onrender.com
 
   /* Where the visitor came from: ad click IDs and campaign tags in the address, kept for this visit only */
   var AD_KEYS = ["gclid", "gbraid", "wbraid", "gad_campaignid", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id"];
@@ -199,7 +200,7 @@
     link.addEventListener("click", function (e) {
       var id = link.dataset.yt;
       track("video_play", { video_id: id });
-      if (!id || isPreview) return; // follow the link to YouTube
+      if (!id || noEmbeds) return; // follow the link to YouTube
       e.preventDefault();
       var frame = document.createElement("div");
       frame.className = "video-frame";
@@ -411,8 +412,8 @@
     sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
   }
 
-  /* Site visit booking: name and number.
-     Goes to Zoho CRM and opens a ready-made WhatsApp message. */
+  /* Site visit booking: name and number go to Zoho CRM first, so the lead is kept even if no slot is chosen.
+     Then the visitor picks a slot in Zoho Bookings, shown on the page. */
   var visitForm = document.getElementById("visit-form");
   if (visitForm) {
     var vName = document.getElementById("v-name");
@@ -445,13 +446,10 @@
       var kitPhoneEl = document.getElementById("kit-phone");
       if (kitPhoneEl && !kitPhoneEl.value) kitPhoneEl.value = digits;
 
-      if (!waNumber) {
-        toast(PREVIEW_MSG);
-        return;
-      }
-      var msg = "Hi Easy Homes, I'm " + name + " (+91 " + digits + "). " +
-        "I'd like to book a site visit to Kalpavruksha. Please confirm a time.";
-      window.open(waLink(msg), "_blank", "noopener");
+      // Zoho Bookings, with the name and number already filled in. The part after # never leaves the browser's address.
+      var slot = cfg.bookingsUrl + "?Name=" + encodeURIComponent(name) + "&Contact%20Number=" + encodeURIComponent("+91" + digits);
+      document.getElementById("booking-link").href = slot;
+      if (!noEmbeds) document.getElementById("booking-frame").src = slot;
       document.getElementById("v-done-name").textContent = name.split(" ")[0];
       visitForm.hidden = true;
       vDone.hidden = false;

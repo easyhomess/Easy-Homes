@@ -423,8 +423,10 @@ img.portrait { padding: 0; border: 3px solid #fff; object-fit: cover; background
 .visit-form .button { width: 100%; margin-top: 6px; }
 .visit-proof { margin-top: 12px; text-align: center; font-size: 14px; color: var(--text); }
 .visit-proof .stars { font-size: 14px; letter-spacing: 1px; color: var(--amber); }
-.visit-done { padding: 20px; border-radius: 16px; background: var(--mist); }
+.visit-done { padding: 16px; border-radius: 16px; background: var(--mist); }
 .visit-done:focus { outline: none; }
+.booking-frame { display: block; width: 100%; height: 640px; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.visit-done .booking-alt { margin-top: 10px; font-size: 14px; }
 .visit-done .done-title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
 .visit-done p + p { margin-top: 6px; color: var(--text); }
 .visit-alt { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: 15px; color: var(--text); }
