@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://easyhomess.com/sitemap.xml
