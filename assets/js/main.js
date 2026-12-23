@@ -171,7 +171,7 @@
     function start() {
       if (reduceMotion || slides.length < 2) return;
       stop();
-      timer = setInterval(function () { show(current + 1); }, 5000);
+      timer = setInterval(function () { show(current + 1); }, 3000);
     }
 
     dots.forEach(function (dot, k) {
