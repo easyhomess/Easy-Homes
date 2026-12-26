@@ -18,7 +18,7 @@
 
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/noto-sans-telugu-tagline-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/main-gate-800.webp" imagesrcset="assets/img/main-gate-800.webp 800w, assets/img/main-gate-1568.webp 1568w" imagesizes="(min-width: 1024px) 58vw, 100vw">
+  <link rel="preload" as="image" href="assets/img/name-panel-night-800.webp" imagesrcset="assets/img/name-panel-night-800.webp 800w, assets/img/name-panel-night-1600.webp 1600w" imagesizes="(min-width: 1024px) 58vw, 100vw">
 
   <!--
     SITE SETTINGS: fill these in to switch the site from preview to live.
@@ -129,25 +129,31 @@
 
       <div class="slider" aria-roledescription="carousel" aria-label="Actual photos of Kalpavruksha">
         <div class="slides">
-          <figure class="slide is-active" aria-roledescription="slide" aria-label="1 of 4">
+          <figure class="slide is-active" aria-roledescription="slide" aria-label="1 of 5">
+            <img src="assets/img/name-panel-night-800.webp" srcset="assets/img/name-panel-night-800.webp 800w, assets/img/name-panel-night-1600.webp 1600w"
+                 sizes="(min-width: 1024px) 58vw, 100vw" width="1600" height="1200" fetchpriority="high"
+                 alt="The Kalpavruksha by Easy Homes name panel lit up at dusk">
+            <figcaption>Name panel at dusk</figcaption>
+          </figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
             <img src="assets/img/main-gate-800.webp" srcset="assets/img/main-gate-800.webp 800w, assets/img/main-gate-1568.webp 1568w"
-                 sizes="(min-width: 1024px) 58vw, 100vw" width="1568" height="883" fetchpriority="high"
+                 sizes="(min-width: 1024px) 58vw, 100vw" width="1568" height="883" loading="lazy"
                  alt="The green tree-motif main gate with gold leaves at Kalpavruksha">
             <figcaption>Main gate</figcaption>
           </figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+          <figure class="slide" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
             <img src="assets/img/entrance-wall-named-800.webp" srcset="assets/img/entrance-wall-named-800.webp 800w, assets/img/entrance-wall-named-1568.webp 1568w"
                  sizes="(min-width: 1024px) 58vw, 100vw" width="1568" height="883" loading="lazy"
                  alt="The entrance wall with the Kalpavruksha by Easy Homes name in gold, lined with palms">
             <figcaption>Entrance wall</figcaption>
           </figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+          <figure class="slide" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
             <img src="assets/img/entrance-garden-800.webp" srcset="assets/img/entrance-garden-800.webp 800w, assets/img/entrance-garden-1568.webp 1284w"
                  sizes="(min-width: 1024px) 58vw, 100vw" width="1284" height="700" loading="lazy"
                  alt="The landscaped garden beside the entrance, with hills behind">
             <figcaption>Entrance garden</figcaption>
           </figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+          <figure class="slide" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
             <img src="assets/img/entrance-driveway-800.webp" srcset="assets/img/entrance-driveway-800.webp 800w, assets/img/entrance-driveway-1568.webp 1568w"
                  sizes="(min-width: 1024px) 58vw, 100vw" width="1568" height="883" loading="lazy"
                  alt="The patterned stone driveway leading to the main gate">
@@ -155,12 +161,13 @@
           </figure>
         </div>
         <div class="slider-bar">
-          <p class="slider-caption"><span id="slide-caption">Main gate</span>. Actual photograph.</p>
+          <p class="slider-caption"><span id="slide-caption">Name panel at dusk</span>. Actual photograph.</p>
           <div class="dots" role="group" aria-label="Choose photo">
-            <button type="button" aria-label="Show photo 1, main gate" aria-current="true"></button>
-            <button type="button" aria-label="Show photo 2, entrance wall"></button>
-            <button type="button" aria-label="Show photo 3, entrance garden"></button>
-            <button type="button" aria-label="Show photo 4, entrance driveway"></button>
+            <button type="button" aria-label="Show photo 1, name panel at dusk" aria-current="true"></button>
+            <button type="button" aria-label="Show photo 2, main gate"></button>
+            <button type="button" aria-label="Show photo 3, entrance wall"></button>
+            <button type="button" aria-label="Show photo 4, entrance garden"></button>
+            <button type="button" aria-label="Show photo 5, entrance driveway"></button>
           </div>
         </div>
       </div>
